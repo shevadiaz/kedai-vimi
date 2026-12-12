@@ -1133,8 +1133,65 @@ main section{animation:none}
 }
 
 @media(max-width:575px){
-  .admin-sidebar{padding:12px 14px}
-  .admin-sidebar .brand{margin-bottom:10px}
+  .admin-sidebar{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"brand account" "nav nav";
+    align-items:center;
+    gap:11px 8px;
+    padding:12px 14px;
+  }
+  .admin-sidebar .brand{
+    grid-area:brand;
+    width:auto;
+    min-width:0;
+    margin:0;
+    font-size:19px;
+  }
+  .admin-sidebar .side-nav{
+    grid-area:nav;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+    min-width:0;
+    overflow:visible;
+  }
+  .admin-sidebar .side-nav a{
+    justify-content:center;
+    padding:10px 5px;
+    font-size:11px;
+  }
+  .admin-sidebar-bottom{
+    grid-area:account;
+    justify-self:end;
+    gap:5px;
+    margin:0;
+  }
+  .admin-sidebar-bottom .admin-view-site,
+  .admin-sidebar-bottom .side-logout{
+    padding:7px 5px;
+    font-size:10px;
+    white-space:nowrap;
+  }
   .admin-main{padding:18px 13px 30px}
+  .admin-top{gap:7px;margin-bottom:20px}
+  .admin-top .breadcrumb-v{font-size:10px;letter-spacing:-.02em;white-space:nowrap}
+  .admin-user-wrap{gap:6px}
+  .admin-user{gap:5px}
+  .admin-user strong{font-size:10px!important}
+  .admin-user small{font-size:9px}
+  .avatar{width:32px;height:32px;font-size:14px}
+  .admin-top-logout{min-height:32px;padding:6px 8px;gap:4px}
+  .admin-top-logout svg{width:13px;height:13px}
+  .admin-top-logout span{font-size:9px}
+  .admin-title{font-size:clamp(30px,8.5vw,35px);line-height:1.12}
+  .admin-desc{font-size:12px;line-height:1.65;margin-bottom:0}
+  .stat-grid{gap:10px;margin:22px 0}
+  .stat-card{padding:14px 15px}
+  .stat-icon{width:40px;height:40px;font-size:22px}
+  .stat-number{font-size:31px;margin-top:5px}
+  .stat-card small{font-size:10px;line-height:1.45}
+  .admin-panel{padding:16px}
+  .admin-panel h3{font-size:21px}
   .feature-card-stage .feature-item{min-height:145px;padding:22px}
 }
