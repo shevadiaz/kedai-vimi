@@ -1,0 +1,31 @@
+<svg width="380" height="500" viewBox="0 0 380 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+   <linearGradient id="tea" x1="85" y1="120" x2="288" y2="460" gradientUnits="userSpaceOnUse"><stop stop-color="#E8E2D8"/><stop offset=".39" stop-color="#739454"/><stop offset=".84" stop-color="#49663A"/><stop offset="1" stop-color="#9380C5"/></linearGradient>
+   <linearGradient id="lip" x1="83" y1="100" x2="300" y2="166" gradientUnits="userSpaceOnUse"><stop stop-color="#E8E2D8"/><stop offset=".5" stop-color="#739454"/><stop offset="1" stop-color="#49663A"/></linearGradient>
+   <linearGradient id="plastic" x1="85" y1="110" x2="290" y2="400" gradientUnits="userSpaceOnUse"><stop stop-color="white" stop-opacity=".35"/><stop offset=".20" stop-color="white" stop-opacity="0"/><stop offset=".8" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white" stop-opacity=".18"/></linearGradient>
+   <filter id="shadow" x="10" y="50" width="360" height="480" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="12"/></filter>
+   <clipPath id="clip"><path d="M80 143 L102 417 Q105 439 133 444 L247 444 Q276 439 279 417 L303 143 Z"/></clipPath>
+  </defs>
+  <ellipse cx="197" cy="451" rx="111" ry="21" fill="#6D4B33" opacity=".16" filter="url(#shadow)"/>
+  <rect x="238" y="14" width="14" height="160" rx="7" transform="rotate(12 238 14)" fill="#49663A"/>
+  <ellipse cx="190" cy="132" rx="119" ry="29" fill="#E8E2D8" stroke="#49663A" stroke-width="7"/>
+  <path d="M80 143 L102 417 Q105 439 133 444 L247 444 Q276 439 279 417 L303 143 Z" fill="url(#tea)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="5"/>
+  <g clip-path="url(#clip)">
+   <path d="M80 162 C130 131 161 194 207 168 C255 138 295 164 302 153 L301 262 C252 243 239 276 191 248 C148 222 117 246 87 226Z" fill="#E8E2D8" opacity=".35"/>
+   <path d="M85 262 C137 283 155 243 210 286 C245 313 285 285 295 293 L290 455 L88 455Z" fill="#49663A" opacity=".12"/>
+   <g fill="#FFFFFF" opacity=".4">
+    <rect x="112" y="148" width="49" height="41" rx="8" transform="rotate(24 112 148)"/><rect x="195" y="148" width="39" height="38" rx="8" transform="rotate(-18 195 148)"/><rect x="245" y="165" width="35" height="35" rx="9" transform="rotate(28 245 165)"/><rect x="152" y="203" width="29" height="29" rx="7" transform="rotate(-20 152 203)"/><rect x="243" y="244" width="30" height="29" rx="7" transform="rotate(19 243 244)"/>
+   </g>
+   <g fill="#49663A" opacity=".5">
+    <circle cx="144" cy="362" r="9"/><circle cx="173" cy="395" r="7"/><circle cx="221" cy="348" r="8"/><circle cx="256" cy="401" r="6"/><circle cx="111" cy="310" r="6"/><circle cx="208" cy="427" r="7"/><circle cx="151" cy="288" r="5"/><circle cx="258" cy="303" r="6"/>
+   </g>
+   <path d="M106 157 L126 424" stroke="white" stroke-opacity=".22" stroke-width="9" stroke-linecap="round"/>
+   <path d="M271 180 L255 417" stroke="white" stroke-opacity=".16" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path d="M73 133 Q188 159 308 133" stroke="#49663A" stroke-width="10" stroke-linecap="round"/>
+  <rect x="125" y="268" width="130" height="96" rx="19" fill="#FFF6E5" fill-opacity=".83"/>
+  <text x="190" y="310" text-anchor="middle" font-family="Georgia,serif" font-size="34" font-weight="bold" fill="#583320">VIMI</text>
+  <path d="M168 318 C182 307 197 320 202 314 C204 327 189 332 179 329" stroke="#698047" stroke-width="3" fill="none"/>
+  <text x="190" y="347" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#583320">Ube Matcha</text>
+  <ellipse cx="190" cy="140" rx="115" ry="16" fill="url(#lip)" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="5"/>
+ </svg>
