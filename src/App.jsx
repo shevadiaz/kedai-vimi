@@ -3,7 +3,6 @@ import { useAuth } from './contexts/AuthContext'
 import CustomerLayout from './layouts/CustomerLayout'
 import AdminLayout from './layouts/AdminLayout'
 import HomePage from './pages/customer/HomePage'
-import BYOTPage from './pages/customer/BYOTPage'
 import LoyaltyPage from './pages/customer/LoyaltyPage'
 import AboutPage from './pages/customer/AboutPage'
 import AuthPage from './pages/customer/AuthPage'
@@ -25,7 +24,6 @@ export default function App() {
     <Routes>
       <Route element={<CustomerLayout />}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/byot" element={<BYOTPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/login" element={<AuthPage mode="login" />} />
         <Route path="/register" element={<AuthPage mode="register" />} />

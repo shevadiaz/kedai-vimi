@@ -18,7 +18,6 @@ function getDemoCustomerRow(data = readDemoData()) {
       stamps: data.stamps,
       status: data.status,
       started_at: data.started_at,
-      expires_at: data.expires_at,
       created_at: data.started_at,
     },
     isAdminSession: session?.profile?.role === 'admin',
@@ -38,9 +37,6 @@ export async function getAdminDashboard() {
       })),
     }
   }
-
-  const { error: refreshError } = await supabase.rpc('refresh_expired_loyalty_cards')
-  if (refreshError) throw refreshError
 
   const [members, cards, logs] = await Promise.all([
     supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'customer'),
@@ -103,13 +99,19 @@ export async function searchMembers(query = '') {
   const ids = members.map(member => member.id)
   const { data: cards, error: cardsError } = await supabase
     .from('loyalty_cards')
-    .select('id,user_id,stamps,status,started_at,expires_at,created_at')
+    .select('id,user_id,stamps,status,started_at,created_at')
     .in('user_id', ids)
+    .in('status', ['active', 'ready'])
     .order('created_at', { ascending: false })
   if (cardsError) throw cardsError
 
   const cardMap = new Map()
-  cards?.forEach(card => {
+  cards?.sort((first, second) => {
+    if (first.status !== second.status) {
+      return first.status === 'ready' ? -1 : 1
+    }
+    return new Date(second.created_at) - new Date(first.created_at)
+  }).forEach(card => {
     if (!cardMap.has(card.user_id)) cardMap.set(card.user_id, card)
   })
 
@@ -131,7 +133,6 @@ export async function getMemberByCode(memberCode) {
           stamps: member.card.stamps,
           status: member.card.status,
           started_at: member.card.started_at,
-          expires_at: member.card.expires_at,
         }
       : null
   }
@@ -154,7 +155,6 @@ export async function addStamp(memberCode, quantity) {
       stamps,
       status: stamps === 10 ? 'ready' : 'active',
       started_at: data.started_at || new Date().toISOString(),
-      expires_at: data.expires_at || new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(),
       logs: [{ id: crypto.randomUUID(), type: 'stamp', quantity, created_at: new Date().toISOString() }, ...data.logs],
     }
     writeDemoData(next)
@@ -178,7 +178,6 @@ export async function redeemReward(memberCode) {
       stamps: 0,
       status: 'active',
       started_at: null,
-      expires_at: null,
       logs: [{ id: crypto.randomUUID(), type: 'redeem', quantity: 0, created_at: new Date().toISOString() }, ...data.logs],
     }
     writeDemoData(next)

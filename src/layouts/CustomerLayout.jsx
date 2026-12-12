@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { Menu, X, Home, ShoppingBag, Recycle, Heart, CircleUserRound, LogOut } from 'lucide-react'
+import { Menu, X, Home, ShoppingBag, Heart, CircleUserRound, LogOut } from 'lucide-react'
 import { motion } from 'motion/react'
 import Brand from '../components/common/Brand'
 import { useAuth } from '../contexts/AuthContext'
@@ -24,7 +24,6 @@ export default function CustomerLayout() {
           <Brand />
           <nav id="mainNav" className={`nav-links ${open ? 'open' : ''}`} aria-label="Menu utama">
             <NavLink to="/" end onClick={() => setOpen(false)}>Home</NavLink>
-            <NavLink to="/byot" onClick={() => setOpen(false)}>BYOT</NavLink>
             <NavLink to="/loyalty" onClick={() => setOpen(false)}>Loyalty Card</NavLink>
             <NavLink to="/about" onClick={() => setOpen(false)}>About</NavLink>
           </nav>
@@ -56,7 +55,7 @@ export default function CustomerLayout() {
         key={location.pathname}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.24, ease: 'easeOut' }}
       >
         <Outlet />
       </motion.div>
@@ -64,7 +63,6 @@ export default function CustomerLayout() {
       <nav className={`mobile-bottom-nav ${user ? 'has-session' : ''}`} aria-label="Navigasi bawah">
         <NavLink to="/" end><Home size={20} /><span>Beranda</span></NavLink>
         <a href="/#menu"><ShoppingBag size={20} /><span>Menu</span></a>
-        <NavLink to="/byot"><Recycle size={20} /><span>BYOT</span></NavLink>
         <NavLink to="/loyalty"><Heart size={20} /><span>Rewards</span></NavLink>
         {user ? (
           <button type="button" onClick={handleLogout}><LogOut size={20} /><span>Logout</span></button>
@@ -83,7 +81,6 @@ export default function CustomerLayout() {
               <div className="fw-bold mb-3">Quick Links</div>
               <div className="footer-links">
                 <NavLink to="/">Home</NavLink>
-                <NavLink to="/byot">BYOT Program</NavLink>
                 <NavLink to="/loyalty">Loyalty Card</NavLink>
                 <NavLink to="/about">About Us</NavLink>
               </div>

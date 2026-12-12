@@ -67,7 +67,7 @@ export default function AuthPage({ mode }) {
     <main className="auth-body">
       <div className="auth-shell">
         <Brand className="auth-brand" />
-        <motion.div className="auth-panel" initial={{ opacity:0,y:22,scale:.98 }} animate={{ opacity:1,y:0,scale:1 }} transition={{ duration:.65,ease:[0.22,1,0.36,1] }}>
+        <motion.div className="auth-panel" initial={{ opacity:0,y:8 }} animate={{ opacity:1,y:0 }} transition={{ duration:.3,ease:'easeOut' }}>
           <span className="eyebrow">KEDAI VIMI REWARDS CLUB</span>
           <h1>{isLogin ? 'Welcome back.' : 'Join the membership.'}</h1>
           <p>{isLogin ? 'Login untuk membuka QR member dan melihat progress stamp.' : 'Daftar gratis untuk mendapatkan member QR dan loyalty card Matcha Series.'}</p>

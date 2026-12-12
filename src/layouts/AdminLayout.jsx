@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom'
-import { LayoutDashboard, ScanLine, ClipboardList, ExternalLink, LogOut } from 'lucide-react'
+import { LogOut } from 'lucide-react'
 import Brand from '../components/common/Brand'
 import { useAuth } from '../contexts/AuthContext'
 import { logout } from '../services/authService'
@@ -14,14 +14,14 @@ export default function AdminLayout() {
           <Brand to="/admin" />
           <p className="side-caption">WORKSPACE</p>
           <nav className="side-nav" aria-label="Navigasi admin">
-            <NavLink to="/admin" end><LayoutDashboard size={19} /><span className="text-nav">Dashboard</span></NavLink>
-            <NavLink to="/admin/scan"><ScanLine size={19} /><span className="text-nav">Scan Member</span></NavLink>
-            <NavLink to="/admin/loyalty"><ClipboardList size={19} /><span className="text-nav">Loyalty Data</span></NavLink>
+            <NavLink to="/admin" end>Dashboard</NavLink>
+            <NavLink to="/admin/scan">Scan Member</NavLink>
+            <NavLink to="/admin/loyalty">Loyalty Data</NavLink>
           </nav>
           <div className="admin-sidebar-bottom">
             <p className="side-caption">ACCOUNT</p>
-            <NavLink className="admin-view-site" to="/"><ExternalLink size={14} /> Lihat Website</NavLink>
-            <button className="side-logout" type="button" onClick={logout}><LogOut size={15} /> Logout</button>
+            <NavLink className="admin-view-site" to="/">Lihat Website</NavLink>
+            <button className="side-logout" type="button" onClick={logout}>Logout</button>
           </div>
         </aside>
         <main className="admin-main">

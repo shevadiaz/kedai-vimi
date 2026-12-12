@@ -70,7 +70,13 @@ export function readDemoData() {
   if (!isDemoAvailable()) return null
   try {
     const stored = localStorage.getItem(demoDataKey)
-    if (stored) return JSON.parse(stored)
+    if (stored) {
+      const data = JSON.parse(stored)
+      if (data.status === 'expired') data.status = data.stamps >= 10 ? 'ready' : 'active'
+      delete data.expires_at
+      localStorage.setItem(demoDataKey, JSON.stringify(data))
+      return data
+    }
   } catch {
     localStorage.removeItem(demoDataKey)
   }
@@ -80,7 +86,6 @@ export function readDemoData() {
     stamps: 4,
     status: 'active',
     started_at: startedAt.toISOString(),
-    expires_at: new Date(startedAt.getTime() + 90 * 24 * 60 * 60 * 1000).toISOString(),
     logs: [
       { id: 'demo-log-2', type: 'stamp', quantity: 2, created_at: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString() },
       { id: 'demo-log-1', type: 'stamp', quantity: 2, created_at: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString() },

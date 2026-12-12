@@ -83,7 +83,7 @@ export default function ScanMemberPage() {
   async function handleAddStamp(event) {
     event.preventDefault()
     if (!member?.member_code) return
-    if (!window.confirm('Pembelian Matcha Series non-BYOT sudah diverifikasi kasir. Tambahkan stamp sesuai jumlah cup?')) return
+    if (!window.confirm('Pembelian Matcha Series sudah diverifikasi kasir. Tambahkan stamp sesuai jumlah cup?')) return
     setLoading(true)
     setError('')
     setNotice('')
@@ -121,7 +121,7 @@ export default function ScanMemberPage() {
     <>
       <span className="eyebrow">MEMBER VERIFICATION</span>
       <h1 className="admin-title">Scan <span className="text-green">Member.</span></h1>
-      <p className="admin-desc">Khusus penambahan stamp untuk pembelian Matcha Series tanpa BYOT.</p>
+      <p className="admin-desc">Tambahkan stamp untuk pembelian Matcha Series yang sudah diverifikasi.</p>
       {error && <div className="alert alert-danger">{error}</div>}
       {notice && <div className="alert alert-success">{notice}</div>}
       <div className="scan-layout">
@@ -154,10 +154,9 @@ export default function ScanMemberPage() {
               <span className="badge-status active">✓ Member ditemukan</span>
               <h3>{member.name}</h3>
               <div>{member.member_code}</div>
-              <div className="info-pair"><span>Status kartu</span><strong>{member.status === 'ready' ? 'Reward Ready' : member.status === 'expired' ? 'Expired' : 'Active'}</strong></div>
+              <div className="info-pair"><span>Status kartu</span><strong>{member.status === 'ready' ? 'Reward Ready' : 'Active'}</strong></div>
               <div className="info-pair"><span>Stamp sekarang</span><strong className="big-stamps">{member.stamps || 0} / 10</strong></div>
-              <div className="info-pair"><span>Mulai berlaku</span><strong>{formatDate(member.started_at)}</strong></div>
-              <div className="info-pair"><span>Berlaku sampai</span><strong>{formatDate(member.expires_at)}</strong></div>
+              <div className="info-pair"><span>Stamp pertama</span><strong>{formatDate(member.started_at)}</strong></div>
               {member.status === 'ready' ? (
                 <div><div className="hint">Stamp sudah lengkap. Reward 1 Original Thai Tea siap ditukar.</div><button className="btn btn-vimi w-100 mt-3" type="button" onClick={handleRedeem} disabled={loading}>Konfirmasi Tukar Reward</button></div>
               ) : (

@@ -13,7 +13,6 @@ export async function getCurrentLoyalty() {
         stamps: data.stamps,
         status: data.status,
         started_at: data.started_at,
-        expires_at: data.expires_at,
       },
       logs: data.logs,
     }
@@ -31,16 +30,6 @@ export async function getCurrentLoyalty() {
   )
   if (ensureError) throw ensureError
 
-  const { data: card, error: cardError } = await supabase
-    .from('loyalty_cards')
-    .select('*')
-    .eq('user_id', profile.id)
-    .in('status', ['active', 'ready'])
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle()
-  if (cardError) throw cardError
-
   const { data: logs, error: logsError } = await supabase
     .from('loyalty_logs')
     .select('id,type,quantity,created_at')
@@ -49,5 +38,5 @@ export async function getCurrentLoyalty() {
     .limit(8)
   if (logsError) throw logsError
 
-  return { profile, card: card || ensuredCard, logs: logs || [] }
+  return { profile, card: ensuredCard, logs: logs || [] }
 }

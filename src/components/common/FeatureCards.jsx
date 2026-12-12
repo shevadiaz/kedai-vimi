@@ -1,19 +1,18 @@
 import { Link } from 'react-router-dom'
-import { Coffee, Recycle, Ticket } from 'lucide-react'
+import { Coffee, Ticket } from 'lucide-react'
 
 export default function FeatureCards() {
   const cards = [
-    { to: '/#menu', icon: Coffee, title: 'Explore Our Drinks', text: 'Thai Tea, Original Rasa, Coffee & Matcha', eyebrow: '01 / DISCOVER' },
-    { to: '/byot', icon: Recycle, title: 'Bring Your Own Tumbler', text: 'Program BYOT untuk semua varian', eyebrow: '02 / GROW GREEN' },
-    { to: '/loyalty', icon: Ticket, title: 'VIMI Loyalty Card', text: 'Kumpulkan stamp dari Matcha Series', eyebrow: '03 / REWARD' },
+    { to: '/#menu', icon: Coffee, title: 'Lihat Menu', text: 'Thai Tea, kopi, dan Matcha Series' },
+    { to: '/loyalty', icon: Ticket, title: 'Loyalty Card', text: 'Kumpulkan 10 stamp Matcha Series' },
   ]
 
   return (
-    <section className="feature-spread" aria-label="Fitur utama Vimi">
+    <section className="feature-spread" aria-label="Jelajahi Kedai VIMI">
       <div className="feature-spread-inner">
         <div className="feature-spread-heading">
-          <span className="eyebrow">CHOOSE YOUR VIMI MOMENT</span>
-          <h2>Temukan cara menikmati VIMI</h2>
+          <span className="eyebrow">KEDAI VIMI</span>
+          <h2>Jelajahi VIMI</h2>
         </div>
         <div className="feature-card-stage">
           {cards.map((card, index) => (
@@ -22,7 +21,6 @@ export default function FeatureCards() {
               to={card.to}
               key={card.title}
             >
-              <span className="feature-card-eyebrow">{card.eyebrow}</span>
               <span className="feature-icon"><card.icon size={27} strokeWidth={1.8} /></span>
               <span><strong>{card.title}</strong><p>{card.text}</p></span>
             </Link>
