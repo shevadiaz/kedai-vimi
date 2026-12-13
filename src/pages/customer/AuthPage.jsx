@@ -20,7 +20,11 @@ export default function AuthPage({ mode }) {
   }, [user, profile, navigate])
 
   function update(event) {
-    setForm(previous => ({ ...previous, [event.target.name]: event.target.value }))
+    const { name, value } = event.target
+    setForm(previous => ({
+      ...previous,
+      [name]: name === 'email' ? value.trim().toLowerCase() : value,
+    }))
   }
 
   function useDemoAccount(email, password) {
@@ -53,7 +57,7 @@ export default function AuthPage({ mode }) {
         if (result.session) {
           navigate('/loyalty')
         } else {
-          setNotice('Pendaftaran berhasil. Cek email untuk konfirmasi, lalu login ke akun VIMI.')
+          setNotice('Pendaftaran berhasil. Jika Supabase meminta konfirmasi email, Confirm email masih aktif di pengaturan Authentication.')
         }
       }
     } catch (caught) {
@@ -89,7 +93,7 @@ export default function AuthPage({ mode }) {
           )}
           <form onSubmit={submit}>
             {!isLogin && <div className="form-group"><label htmlFor="name">Nama lengkap</label><input id="name" name="name" value={form.name} onChange={update} required minLength={2} maxLength={100} /></div>}
-            <div className="form-group"><label htmlFor="email">Email</label><input id="email" name="email" type="email" value={form.email} onChange={update} required autoComplete="email" /></div>
+            <div className="form-group"><label htmlFor="email">Email</label><input id="email" name="email" type="email" value={form.email} onChange={update} required autoComplete="email" autoCapitalize="none" spellCheck={false} inputMode="email" /></div>
             {!isLogin && <div className="form-group"><label htmlFor="phone">WhatsApp (opsional)</label><input id="phone" name="phone" value={form.phone} onChange={update} autoComplete="tel" /></div>}
             <div className="form-group"><label htmlFor="password">Password</label><input id="password" name="password" type="password" value={form.password} onChange={update} required minLength={isLogin ? 1 : 8} autoComplete={isLogin ? 'current-password' : 'new-password'} /></div>
             {!isLogin && <div className="form-group"><label htmlFor="confirm">Konfirmasi password</label><input id="confirm" name="confirm" type="password" value={form.confirm} onChange={update} required minLength={8} autoComplete="new-password" /></div>}

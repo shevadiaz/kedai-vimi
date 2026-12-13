@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Html5QrcodeScanner } from 'html5-qrcode'
+import { motion } from 'motion/react'
 import { addStamp, getMemberByCode, redeemReward } from '../../services/adminService'
 
 function formatDate(value) {
@@ -13,11 +13,13 @@ export default function ScanMemberPage() {
   const [code, setCode] = useState(searchParams.get('member')?.toUpperCase() || '')
   const [member, setMember] = useState(null)
   const [loading, setLoading] = useState(false)
+  const [scannerStarting, setScannerStarting] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [quantity, setQuantity] = useState(1)
   const scannerRef = useRef(null)
   const scannedRef = useRef(false)
+  const mountedRef = useRef(true)
 
   async function lookup(value) {
     if (!value.trim()) return
@@ -43,41 +45,64 @@ export default function ScanMemberPage() {
   }, [])
 
   useEffect(() => {
-    const startButton = document.getElementById('startScan')
-    if (!startButton) return
+    mountedRef.current = true
     return () => {
+      mountedRef.current = false
       if (scannerRef.current) {
-        scannerRef.current.clear().catch(() => {})
+        scannerRef.current.clear().catch(caught => console.error('Unable to stop the member QR scanner.', caught))
       }
     }
   }, [])
 
-  function startScanner() {
-    if (scannerRef.current) return
-    scannedRef.current = false
-    const scanner = new Html5QrcodeScanner(
-      'reader',
-      { fps: 10, qrbox: { width: 220, height: 220 }, rememberLastUsedCamera: true },
-      false,
-    )
-    scannerRef.current = scanner
-    document.getElementById('scannerPlaceholder')?.classList.add('d-none')
-    document.getElementById('reader')?.classList.remove('d-none')
-    scanner.render(decodedText => {
-      if (scannedRef.current) return
-      const match = decodedText.trim().toUpperCase()
-      if (!/^VIMI-[A-F0-9]{10}$/.test(match)) {
-        setError('QR ini bukan QR member VIMI.')
-        return
+  async function startScanner() {
+    if (scannerRef.current || scannerStarting) return
+    setScannerStarting(true)
+    setError('')
+
+    try {
+      const { Html5QrcodeScanner } = await import('html5-qrcode')
+      if (!mountedRef.current) return
+
+      const startButton = document.getElementById('startScan')
+      const reader = document.getElementById('reader')
+      if (!startButton || !reader) return
+
+      scannedRef.current = false
+      const scanner = new Html5QrcodeScanner(
+        'reader',
+        { fps: 10, qrbox: { width: 220, height: 220 }, rememberLastUsedCamera: true },
+        false,
+      )
+      scannerRef.current = scanner
+      document.getElementById('scannerPlaceholder')?.classList.add('d-none')
+      reader.classList.remove('d-none')
+      scanner.render(decodedText => {
+        if (scannedRef.current) return
+        const match = decodedText.trim().toUpperCase()
+        if (!/^VIMI-[A-F0-9]{10}$/.test(match)) {
+          setError('QR ini bukan QR member VIMI.')
+          return
+        }
+        scannedRef.current = true
+        setCode(match)
+        lookup(match)
+        scanner.clear().catch(caught => console.error('Unable to stop the member QR scanner.', caught))
+        scannerRef.current = null
+        reader.classList.add('d-none')
+        document.getElementById('scannerPlaceholder')?.classList.remove('d-none')
+      }, () => {})
+    } catch (caught) {
+      if (mountedRef.current) {
+        setError(caught.message || 'Kamera tidak dapat dijalankan.')
+        const scanner = scannerRef.current
+        scannerRef.current = null
+        if (scanner) scanner.clear().catch(error => console.error('Unable to stop the member QR scanner.', error))
+        document.getElementById('reader')?.classList.add('d-none')
+        document.getElementById('scannerPlaceholder')?.classList.remove('d-none')
       }
-      scannedRef.current = true
-      setCode(match)
-      lookup(match)
-      scanner.clear().catch(() => {})
-      scannerRef.current = null
-      document.getElementById('reader')?.classList.add('d-none')
-      document.getElementById('scannerPlaceholder')?.classList.remove('d-none')
-    }, () => {})
+    } finally {
+      if (mountedRef.current) setScannerStarting(false)
+    }
   }
 
   async function handleAddStamp(event) {
@@ -123,7 +148,7 @@ export default function ScanMemberPage() {
       <h1 className="admin-title">Scan <span className="text-green">Member.</span></h1>
       <p className="admin-desc">Tambahkan stamp untuk pembelian Matcha Series yang sudah diverifikasi.</p>
       {error && <div className="alert alert-danger">{error}</div>}
-      {notice && <div className="alert alert-success">{notice}</div>}
+      {notice && <motion.div className="alert alert-success" initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>{notice}</motion.div>}
       <div className="scan-layout">
         <div className="admin-panel">
           <h3>Scan QR Customer</h3>
@@ -132,7 +157,7 @@ export default function ScanMemberPage() {
             <div id="scannerPlaceholder" className="text-center">
               <div className="scanner-frame">QR</div>
               <div>Arahkan kamera ke QR member</div>
-              <button id="startScan" type="button" className="btn btn-green" onClick={startScanner}>Gunakan Kamera</button>
+              <button id="startScan" type="button" className="btn btn-green" onClick={startScanner} disabled={scannerStarting}>{scannerStarting ? 'Menyiapkan kamera...' : 'Gunakan Kamera'}</button>
             </div>
             <div id="reader" className="d-none" />
           </div>

@@ -1,11 +1,13 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { LogOut } from 'lucide-react'
+import { motion } from 'motion/react'
 import Brand from '../components/common/Brand'
 import { useAuth } from '../contexts/AuthContext'
 import { logout } from '../services/authService'
 
 export default function AdminLayout() {
   const { profile, isDemo } = useAuth()
+  const location = useLocation()
 
   return (
     <div className="admin-body">
@@ -36,7 +38,14 @@ export default function AdminLayout() {
             </div>
           </div>
           {isDemo && <div className="demo-mode-banner">Mode demo — perubahan hanya tersimpan di browser ini, bukan di database.</div>}
-          <Outlet />
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.18 }}
+          >
+            <Outlet />
+          </motion.div>
         </main>
       </div>
     </div>

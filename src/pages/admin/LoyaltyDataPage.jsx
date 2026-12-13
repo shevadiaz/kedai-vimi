@@ -37,7 +37,7 @@ export default function LoyaltyDataPage() {
       {error && <div className="alert alert-danger">{error}</div>}
       <div className="admin-panel mt-4">
         <div className="loyalty-directory-head"><h3>Member Directory</h3><form onSubmit={submit} className="search-row"><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Cari nama atau Member ID..." /><button className="btn btn-green" type="submit">Cari</button></form></div>
-        <div className="table-responsive"><table className="admin-table"><thead><tr><th>Member ID</th><th>Nama</th><th>Stamps</th><th>Status</th><th>Aksi</th></tr></thead><tbody>{loading ? <tr><td colSpan={5}><div className="empty-state">Memuat data member...</div></td></tr> : members.length === 0 ? <tr><td colSpan={5}><div className="empty-state">Tidak ada member yang cocok.</div></td></tr> : members.map(member => {
+        <div className="table-responsive loyalty-directory-table-wrap" role="region" aria-label="Daftar member, geser horizontal untuk melihat semua kolom" tabIndex={0}><table className="admin-table loyalty-directory-table"><thead><tr><th>Member ID</th><th>Nama</th><th>Stamps</th><th>Status</th><th>Aksi</th></tr></thead><tbody>{loading ? <tr><td colSpan={5}><div className="empty-state">Memuat data member...</div></td></tr> : members.length === 0 ? <tr><td colSpan={5}><div className="empty-state">Tidak ada member yang cocok.</div></td></tr> : members.map(member => {
           const card = member.card
           const status = card?.status || 'active'
           return (

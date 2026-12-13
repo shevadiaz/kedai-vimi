@@ -7,7 +7,6 @@ export async function registerCustomer({ name, phone, email, password }) {
     password,
     options: {
       data: { name, phone: phone || null },
-      emailRedirectTo: `${window.location.origin}/login`,
     },
   })
   if (error) throw error

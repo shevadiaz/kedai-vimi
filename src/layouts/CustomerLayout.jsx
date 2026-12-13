@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X, Home, ShoppingBag, Heart, CircleUserRound, LogOut } from 'lucide-react'
-import { motion } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import Brand from '../components/common/Brand'
 import { useAuth } from '../contexts/AuthContext'
 import { logout } from '../services/authService'
@@ -11,6 +11,34 @@ export default function CustomerLayout() {
   const { user, profile, isDemo } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
+  const [scrolled, setScrolled] = useState(false)
+  const [menuActive, setMenuActive] = useState(location.pathname === '/' && location.hash === '#menu')
+
+  useEffect(() => {
+    function updateScrolled() {
+      const next = window.scrollY > 18
+      setScrolled(current => current === next ? current : next)
+    }
+
+    updateScrolled()
+    window.addEventListener('scroll', updateScrolled, { passive: true })
+    return () => window.removeEventListener('scroll', updateScrolled)
+  }, [])
+
+  useEffect(() => {
+    setMenuActive(location.pathname === '/' && location.hash === '#menu')
+    if (location.pathname !== '/') return undefined
+
+    const menuSection = document.getElementById('menu')
+    if (!menuSection) return undefined
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setMenuActive(entry.isIntersecting)
+    }, { rootMargin: '-25% 0px -65% 0px' })
+
+    observer.observe(menuSection)
+    return () => observer.disconnect()
+  }, [location.pathname, location.hash])
 
   async function handleLogout() {
     await logout()
@@ -19,7 +47,7 @@ export default function CustomerLayout() {
 
   return (
     <>
-      <header className="site-nav">
+      <header className={`site-nav ${scrolled ? 'is-scrolled' : ''} ${open ? 'menu-open' : ''}`}>
         <div className="container nav-wrap">
           <Brand />
           <nav id="mainNav" className={`nav-links ${open ? 'open' : ''}`} aria-label="Menu utama">
@@ -51,18 +79,21 @@ export default function CustomerLayout() {
           </button>
         </div>
       </header>
-      <motion.div
-        key={location.pathname}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.24, ease: 'easeOut' }}
-      >
-        <Outlet />
-      </motion.div>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: 7 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.2, ease: 'easeOut' }}
+        >
+          <Outlet />
+        </motion.div>
+      </AnimatePresence>
       {isDemo && <div className="demo-mode-banner">Mode demo — perubahan hanya tersimpan di browser ini, bukan di database.</div>}
       <nav className={`mobile-bottom-nav ${user ? 'has-session' : ''}`} aria-label="Navigasi bawah">
-        <NavLink to="/" end><Home size={20} /><span>Beranda</span></NavLink>
-        <a href="/#menu"><ShoppingBag size={20} /><span>Menu</span></a>
+        <NavLink to="/" end aria-current={menuActive ? 'false' : 'page'} className={({ isActive }) => isActive && !menuActive ? 'active' : ''}><Home size={20} /><span>Beranda</span></NavLink>
+        <a href="/#menu" className={menuActive ? 'active' : undefined} aria-current={menuActive ? 'page' : undefined}><ShoppingBag size={20} /><span>Menu</span></a>
         <NavLink to="/loyalty"><Heart size={20} /><span>Rewards</span></NavLink>
         {user ? (
           <button type="button" onClick={handleLogout}><LogOut size={20} /><span>Logout</span></button>

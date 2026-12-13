@@ -1,17 +1,20 @@
 # Kedai VIMI - React + Vite + Supabase
 
 Website customer dan dashboard admin Kedai VIMI menggunakan React, Vite, Supabase Auth, PostgreSQL, RLS, dan PostgreSQL RPC.
+Motion for React handles component transitions; GSAP ScrollTrigger handles homepage scroll scenes, synchronized with one Lenis instance.
 
 ## Struktur
 
 ```text
 src/
+  components/animations/ScrollRuntime.jsx
   components/common/
   contexts/AuthContext.jsx
   layouts/
   pages/customer/
   pages/admin/
   services/
+  lib/scrollTools.js
   styles.css
   App.jsx
   main.jsx
@@ -41,8 +44,9 @@ npm run dev
    - `supabase/migrations/202612120002_rls.sql`
    - `supabase/migrations/202612120003_loyalty_rpc.sql`
    - `supabase/migrations/202612120004_unlimited_loyalty_validity.sql`
-3. Aktifkan Email/Password pada Authentication > Providers.
-4. Di Project Settings > API, salin Project URL dan `anon`/publishable key ke `.env.local`:
+3. Aktifkan Email/Password pada Authentication > Sign In / Providers.
+4. Jika ingin member langsung bisa login tanpa konfirmasi email, buka Authentication > Sign In / Providers > Email, lalu matikan **Confirm email**. Input email di website dinormalisasi ke huruf kecil dan divalidasi formatnya, tetapi tanpa konfirmasi aplikasi tidak dapat memastikan inbox email tersebut benar-benar dimiliki pengguna.
+5. Di Project Settings > API, salin Project URL dan `anon`/publishable key ke `.env.local`:
 
 ```env
 VITE_SUPABASE_URL=https://project-ref.supabase.co
@@ -50,19 +54,10 @@ VITE_SUPABASE_ANON_KEY=eyJ...atau_publishable_key
 ```
 
 Jangan menaruh `service_role` key di frontend atau mengirimkannya melalui chat.
-5. Sesuaikan Supabase Auth URL Configuration:
+6. Sesuaikan Supabase Auth URL Configuration:
    - Local: `http://localhost:5173/**` dan `http://127.0.0.1:5173/**`
    - Production: `https://domain-kamu/**`
-
-### Email konfirmasi dengan branding Kedai VIMI
-
-1. Buka Authentication > Email Templates > Confirm signup.
-2. Subject: `Konfirmasi email kamu — Kedai VIMI`.
-3. Ganti isi template dengan `supabase/templates/confirm-signup.html`.
-4. Untuk mengganti pengirim `Supabase Auth <...supabase.io>` dengan alamat Kedai VIMI, atur custom SMTP di Authentication > SMTP Settings menggunakan provider email dan domain yang kamu miliki.
-5. Verifikasi domain pengirim pada provider email dan pasang record SPF, DKIM, serta DMARC sesuai petunjuk provider.
-
-Template saja dapat mengubah isi dan tampilan email. Pengirim beralamat `supabase.io` baru dapat diganti setelah custom SMTP dikonfigurasi. Jangan pernah menaruh password SMTP di frontend atau file `.env.example`.
+   Pastikan Site URL diarahkan ke domain produksi dan redirect URL local serta Vercel masuk allow list.
 
 Migrations membuat:
 

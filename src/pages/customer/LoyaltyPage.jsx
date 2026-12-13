@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { QRCodeSVG } from 'qrcode.react'
+import { motion } from 'motion/react'
 import { useAuth } from '../../contexts/AuthContext'
 import { getCurrentLoyalty } from '../../services/loyaltyService'
 import { logout } from '../../services/authService'
@@ -43,13 +44,22 @@ export default function LoyaltyPage() {
           <div className="progress-card">
             <div className="progress-header"><span className="eyebrow">YOUR STAMP PROGRESS</span><span className={`badge-status ${status === 'ready' ? 'ready' : 'active'}`}>{status === 'ready' ? 'Reward Ready' : 'Active'}</span></div>
             <div className="progress-title"><h3>My Stamps</h3><div>{stamps} <span>/ 10</span></div></div>
-            <div className="stamp-grid">{Array.from({ length: 10 }, (_, index) => (
-              <div className={`stamp ${index < stamps ? 'filled' : ''}`} key={index}>
+            <motion.div className="stamp-grid" initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.045 } } }}>
+              {Array.from({ length: 10 }, (_, index) => (
+                <motion.div
+                  className={`stamp ${index < stamps ? 'filled' : ''}`}
+                  key={index}
+                  variants={{ hidden: { opacity: 0, scale: 0.78 }, visible: { opacity: 1, scale: 1 } }}
+                  transition={{ duration: 0.24, ease: 'easeOut' }}
+                >
                 {index < stamps ? 'Done' : String(index + 1).padStart(2, '0')}
-              </div>
-            ))}</div>
-            <div className="progress-vimi"><span style={{ width: `${stamps * 10}%` }} /></div>
-            {stamps === 10 ? <p className="reward-ready">Reward tersedia. Tunjukkan QR member kepada admin untuk menukar 1 Original Thai Tea gratis.</p> : <p className="stamp-remaining">Tinggal <strong>{10 - stamps} stamp</strong> lagi untuk reward kamu.</p>}
+                </motion.div>
+              ))}
+            </motion.div>
+              <div className="progress-vimi"><motion.span initial={{ width: 0 }} animate={{ width: `${stamps * 10}%` }} transition={{ duration: 0.65, ease: 'easeOut' }} /></div>
+              {stamps === 10
+                ? <motion.p className="reward-ready" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>Reward tersedia. Tunjukkan QR member kepada admin untuk menukar 1 Original Thai Tea gratis.</motion.p>
+                : <p className="stamp-remaining">Tinggal <strong>{10 - stamps} stamp</strong> lagi untuk reward kamu.</p>}
             <div className="rules-panel"><strong>Ketentuan kartu</strong><ul><li>1 cup Matcha Series = 1 stamp</li><li>10 stamp = 1 Original Thai Tea gratis</li><li>Kartu tidak memiliki masa kedaluwarsa</li><li>Stamp pertama: <strong>{formatDate(data.card?.started_at)}</strong></li></ul></div>
           </div>
         </div>
