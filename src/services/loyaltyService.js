@@ -18,17 +18,26 @@ export async function getCurrentLoyalty() {
     }
   }
 
+  const { data: userData, error: userError } = await supabase.auth.getUser()
+  if (userError) throw new Error(`Sesi login tidak dapat diverifikasi: ${userError.message}`)
+  if (!userData.user) throw new Error('Sesi login tidak ditemukan. Silakan login kembali.')
+
   const { data: profile, error: profileError } = await supabase
     .from('profiles')
     .select('*')
-    .single()
-  if (profileError) throw profileError
+    .eq('id', userData.user.id)
+    .maybeSingle()
+  if (profileError) throw new Error(`Profil member gagal dimuat: ${profileError.message}`)
+  if (!profile) {
+    throw new Error('Profil member belum tersedia untuk akun ini. Silakan login kembali atau hubungi admin.')
+  }
 
   const { data: ensuredCard, error: ensureError } = await supabase.rpc(
     'ensure_current_card',
     { p_user_id: profile.id },
   )
-  if (ensureError) throw ensureError
+  if (ensureError) throw new Error(`Loyalty card gagal dimuat: ${ensureError.message}`)
+  if (!ensuredCard) throw new Error('Loyalty card belum tersedia untuk akun ini.')
 
   const { data: logs, error: logsError } = await supabase
     .from('loyalty_logs')
@@ -36,7 +45,7 @@ export async function getCurrentLoyalty() {
     .eq('user_id', profile.id)
     .order('created_at', { ascending: false })
     .limit(8)
-  if (logsError) throw logsError
+  if (logsError) throw new Error(`Riwayat loyalty gagal dimuat: ${logsError.message}`)
 
-  return { profile, card: ensuredCard, logs: logs || [] }
+  return { profile, card: ensuredCard, logs }
 }
